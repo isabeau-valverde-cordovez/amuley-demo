@@ -61,9 +61,11 @@ export function anunciar(t, malo = false) {
 }
 
 // ---------- preferencias de accesibilidad, iguales en toda la web ----------
-export const pref = Object.assign({ grande: false, contraste: false, auto: false, lenta: false }, leerLocal('amuley-pref', {}));
-export const aplicarPref = () => { for (const k of ['grande', 'contraste']) document.documentElement.classList.toggle(k, !!pref[k]); };
-export const cambiarPref = k => { pref[k] = !pref[k]; guardarLocal('amuley-pref', pref); aplicarPref(); };
+export const pref = Object.assign({ tam: 0, contraste: false, quieto: false, regla: false, resaltar: false, cursor: false, audio: false, auto: false, lenta: false }, leerLocal('amuley-pref', {}));
+if (pref.grande) pref.tam ||= 1; // preferencia guardada antes de tener tres tamaños
+delete pref.grande;
+export const aplicarPref = () => { const c = document.documentElement.classList; for (const k of ['contraste', 'quieto', 'regla', 'resaltar', 'cursor']) c.toggle(k, !!pref[k]); c.toggle('t1', pref.tam === 1); c.toggle('t2', pref.tam === 2); };
+export const cambiarPref = (k, v = !pref[k]) => { pref[k] = v; guardarLocal('amuley-pref', pref); aplicarPref(); };
 export const callar = () => { try { speechSynthesis.cancel(); } catch { /* sin voz */ } };
 export const decir = t => {
   try {

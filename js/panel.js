@@ -2,6 +2,7 @@
 import { LOGO, NOMBRE } from './marca.js';
 import { MOTIVOS, OPINIONES, RESULTADOS, TERMINOS, ROLES, PLANES } from './core.js';
 import { DIBUJOS } from './dibujos.js';
+import { menuAcc } from './accesibilidad.js';
 import { PLANTILLAS } from './plantillas.js';
 import { h, crudo, imagen, qr, enlace, copiar, anunciar, hace, cuando, fecha, hoja, diaLocal, puedeImprimir, descargar, pesos, numero } from './util.js';
 import { api, demo } from './api.js';
@@ -21,7 +22,7 @@ export async function vistaPanel(el, sub, id) {
   const vista = { '': avisos, tareas, tarea: editor, ficha, personas, indicadores, validacion: vistaValidacion, cuenta }[sub];
   const actual = { tarea: 'panel-tareas', ficha: 'panel-tareas', '': 'panel' }[sub] || 'panel-' + sub;
   el.innerHTML = h`<div class="panel"><header class="p-top"><a class="marca" href="#inicio">${crudo(LOGO)}${NOMBRE}</a><span class="p-org">${yo.org.nombre}</span>
-    ${demo.activa ? h`<label class="p-rol">Ver como <select id="rol">${Object.entries(ROLES).map(([k, t]) => h`<option value="${k}" ${k === yo.rol && 'selected'}>${t}</option>`)}</select></label>` : h`<span class="p-org">${yo.nombre}</span>`}<button class="mini" id="salir">Salir</button></header>
+    ${demo.activa ? h`<label class="p-rol"><span>Ver como</span> <select id="rol">${Object.entries(ROLES).map(([k, t]) => h`<option value="${k}" ${k === yo.rol && 'selected'}>${t}</option>`)}</select></label>` : h`<span class="p-org">${yo.nombre}</span>`}<button class="mini" id="salir">Salir</button>${menuAcc()}</header>
     <nav class="p-nav" aria-label="Panel">${MENU.filter(m => m[2].includes(yo.rol)).map(([r, t]) => h`<a href="#${r}" ${r === actual && crudo('aria-current="page"')}>${t}${r === 'panel' && h` <b class="cuenta" hidden></b>`}</a>`)}</nav>
     ${yo.ejemplo && h`<p class="p-ejemplo">Datos de ejemplo. Personas, tiempos y avisos son ficticios.</p>`}
     <main class="p-main" id="contenido"></main></div>`;

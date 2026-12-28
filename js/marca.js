@@ -10,6 +10,6 @@ export const ICONO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 1
 export const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#b3124a"/><path d="M8.6 3.3 12.7 12.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="3.5" cy="12.3" r="2" fill="#ffc93c"/><circle cx="6" cy="8" r="2" fill="#ffc93c"/></svg>';
 
 export const PRUEBAS = {
-  demo: 'https://claude.ai/artifact/NV2RM9pteBznKFkt7AscmT',
+  demo: 'https://isabeau-valverde-cordovez.github.io/amuley-demo/',
   mesa: 'https://isabeau-valverde-cordovez.github.io/amuley-prueba/'
 };

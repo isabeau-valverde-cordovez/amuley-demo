@@ -1,6 +1,7 @@
 // Entradas por código QR: una guía, un puesto o el enlace propio de una persona.
 import { LOGO, NOMBRE } from './marca.js';
 import { h, crudo, imagen, leerLocal, guardarLocal } from './util.js';
+import { menuAcc } from './accesibilidad.js';
 import { api, SinRed } from './api.js';
 import { montarGuia, conAviso, vaciar } from './guia.js';
 
@@ -24,7 +25,7 @@ async function traer(accion, token) {
   }
 }
 const marco = (el, cuerpo) => {
-  el.innerHTML = h`<div class="telefono"><div class="guia"><header><span class="g-marca">${crudo(LOGO)}${NOMBRE}</span></header><main>${cuerpo}</main></div></div>`;
+  el.innerHTML = h`<div class="telefono"><div class="guia"><header><span class="g-marca">${crudo(LOGO)}${NOMBRE}</span>${menuAcc(false)}</header><main>${cuerpo}</main></div></div>`;
   el.querySelector('h1')?.focus({ preventScroll: true });
 };
 

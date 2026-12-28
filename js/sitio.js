@@ -3,7 +3,8 @@ import { LOGO, NOMBRE, PRUEBAS } from './marca.js';
 import { MOTIVOS, OPINIONES, PLANES, IMPLEMENTACION } from './core.js';
 import { dibujo } from './dibujos.js';
 import { PLANTILLAS } from './plantillas.js';
-import { h, crudo, hora, pesos, numero, leerLocal, guardarLocal, copiar, pref, cambiarPref, anunciar } from './util.js';
+import { h, crudo, hora, pesos, numero, leerLocal, guardarLocal, copiar, anunciar } from './util.js';
+import { menuAcc } from './accesibilidad.js';
 import { api, demo } from './api.js';
 import { montarGuia } from './guia.js';
 import { intenta } from './panel.js';
@@ -21,13 +22,11 @@ const FUENTES = [
   ['CreateAbility (s. f.): QMinder', 'https://createabilityinc.com/qminder-task-prompting/'],
   ['Naciones Unidas (2015): Agenda 2030', 'https://docs.un.org/es/A/RES/70/1']
 ];
-export const marcoSitio = (cuerpo, clase = '') => h`<header class="s-top"><a class="marca" href="#inicio">${crudo(LOGO)}${NOMBRE}</a>
+export const marcoSitio = (cuerpo, clase = '') => h`<header class="s-top"><a class="marca" href="#inicio">${crudo(LOGO)}${NOMBRE}</a>${menuAcc()}
   <nav aria-label="Principal"><a href="#como-funciona">Cómo funciona</a><a href="#ahorro">Ahorro</a><a href="#planes">Planes</a><a href="#prueba">Probar una tarea</a><a class="boton" href="#entrar">Entrar</a></nav></header>
   <main id="contenido" class="${clase}">${cuerpo}</main>
   <footer class="s-pie"><div><p class="marca">${crudo(LOGO)}${NOMBRE}</p><p>La ley abrió la puerta del trabajo. ${NOMBRE} busca que las personas se queden.</p></div>
-  <nav aria-label="Pie"><a href="#prueba">Probar una tarea</a><a href="#validacion">Cómo lo vamos a comprobar</a><a href="#privacidad">Privacidad</a><a href="#fuentes">Fuentes</a><a href="#contacto">Contacto</a></nav>
-  <div class="s-acc" role="group" aria-label="Accesibilidad">${[['grande', 'Letra grande'], ['contraste', 'Más contraste']].map(([k, t]) => h`<button class="mini" data-pref="${k}" aria-pressed="${String(pref[k])}">${t}</button>`)}</div></footer>`;
-const atarPref = el => el.querySelectorAll('[data-pref]').forEach(b => { b.onclick = () => { cambiarPref(b.dataset.pref); b.setAttribute('aria-pressed', String(pref[b.dataset.pref])); }; });
+  <nav aria-label="Pie"><a href="#prueba">Probar una tarea</a><a href="#validacion">Cómo lo vamos a comprobar</a><a href="#privacidad">Privacidad</a><a href="#fuentes">Fuentes</a><a href="#contacto">Contacto</a></nav></footer>`;
 
 const aGuia = k => ({ token: 'mesa' + k, version: 'mesa' + k, titulo: PLANTILLAS[k].titulo, materiales: PLANTILLAS[k].materiales, pasos: PLANTILLAS[k].pasos });
 
@@ -81,7 +80,6 @@ export function vistaInicio(el, seccion) {
 
   <section class="ancho" id="privacidad"><h2>Privacidad</h2><div class="dos-c"><div><h3>Qué guarda</h3><ul><li>Un código por persona, como P-01, su puesto y sus fechas de ingreso y término</li><li>Pasos hechos, tiempos, audios escuchados y ayudas pedidas</li><li>El nombre y el correo de quienes usan el panel</li></ul></div><div><h3>Qué no hace</h3><ul><li>No pide nombre, RUT ni diagnóstico de la persona trabajadora</li><li>No usa GPS, cámara ni micrófono para vigilar</li><li>No entrega un puntaje por persona. Los registros no deben usarse para evaluar ni despedir</li></ul></div></div><p>La persona puede ver qué se guarda y pedir que se borre. La nueva ley de datos personales, Ley 21.719, regirá desde el 15 de octubre de 2027.</p></section>
   <section class="ancho" id="fuentes"><details ${seccion === 'fuentes' && 'open'}><summary><h2>Fuentes</h2></summary><ul>${FUENTES.map(([t, u]) => h`<li><a href="${u}" rel="noopener" target="_blank">${t}</a></li>`)}</ul></details></section>`);
-  atarPref(el);
   // Teléfono de verdad: la misma guía que usa la persona.
   const av = el.querySelector('#h-aviso');
   const fin = montarGuia(el.querySelector('#fono'), aGuia('carpeta'), { adapt: { guardar() {} }, enfocar: false, aviso: a => {
@@ -109,7 +107,7 @@ export function vistaPrueba(el, k) {
     return montarGuia(el.firstChild, aGuia(k), { salir: () => ir('prueba'), adapt: { guardar: s => { const l = leerLocal(MESA, []), i = l.findIndex(x => x.id === s.id), r = { ...s, k }; i < 0 ? l.push(r) : l[i] = r; guardarLocal(MESA, l); } } });
   }
   const log = leerLocal(MESA, []);
-  el.innerHTML = h`<div class="telefono"><div class="guia"><header><a class="volver" href="#inicio">Sitio</a><span class="g-marca">${crudo(LOGO)}${NOMBRE}</span></header><main>
+  el.innerHTML = h`<div class="telefono"><div class="guia"><header><a class="volver" href="#inicio">Sitio</a><span class="g-marca">${crudo(LOGO)}${NOMBRE}</span>${menuAcc()}</header><main>
     ${k === 'registro' ? h`<h1 tabindex="-1">Registro de la prueba</h1><p>${log.length ? 'Copia estos datos en la planilla. Se guardan solo en este teléfono.' : 'Todavía no hay sesiones. Se llena solo cuando alguien hace una tarea.'}</p>${log.length > 0 && h`<textarea readonly aria-label="Registro">${log.map(linea).join('\n\n')}</textarea><button class="go" id="cp">Copiar registro</button><button id="cl">Borrar registro</button>`}<a class="boton" href="#prueba">Volver a las tareas</a>`
       : h`<h1 tabindex="-1">${NOMBRE} te guía paso a paso en tu trabajo</h1><p>Elige una tarea.</p>${['carpeta', 'sobre'].map(t => h`<a class="task" href="#prueba-${t}">${crudo(dibujo(PLANTILLAS[t].pasos.at(-1).imagen.id))}<span>${PLANTILLAS[t].titulo}<small>5 pasos</small></span></a>`)}
       <div class="g-caja"><h2>Para quien facilita</h2><p class="muted">Prepara en la mesa los materiales de la tarea antes de empezar. No escribas nombres. En esta prueba el aviso de ayuda no se envía a nadie.</p><a class="boton" href="#prueba-registro">Registro de la prueba</a></div>`}</main></div></div>`;
@@ -121,7 +119,7 @@ export function vistaPrueba(el, k) {
 
 // ---------- acceso ----------
 export async function vistaEntrar(el, modo, token) {
-  const caja = c => { el.innerHTML = marcoSitio(h`<section class="ancho acceso">${c}</section>`); atarPref(el); el.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); };
+  const caja = c => { el.innerHTML = marcoSitio(h`<section class="ancho acceso">${c}</section>`); el.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); };
   if (demo.activa) {
     caja(h`<h1 tabindex="-1">Entra a la demostración</h1><p>Usa una empresa de ejemplo. Los datos son ficticios y tus cambios quedan solo en este navegador.</p><div class="tres roles">
       ${[['gestora', 'Gestión de inclusión', 'Recibe avisos, crea tareas y ve los indicadores.'], ['prevencion', 'Prevención de riesgos', 'Aprueba o devuelve las tareas con controles de seguridad.'], ['jefatura', 'Jefatura', 'Ve las tareas y atiende los avisos de su equipo.']].map(([r, t, p]) => h`<article><h2>${t}</h2><p>${p}</p><button class="go" data-r="${r}">Entrar</button></article>`)}</div>

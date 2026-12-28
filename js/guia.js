@@ -2,6 +2,7 @@
 // con aviso real, reanudación y uso sin conexión.
 import { LOGO, NOMBRE } from './marca.js';
 import { MOTIVOS, OPINIONES, nuevoId } from './core.js';
+import { TAMANOS, AYUDAS } from './accesibilidad.js';
 import { cara } from './dibujos.js';
 import { h, crudo, imagen, decir, callar, pref, cambiarPref, guardarLocal, leerLocal } from './util.js';
 import { api, SinRed } from './api.js';
@@ -82,7 +83,8 @@ export function montarGuia(el, guia, { adapt, salir, aviso, enfocar = true, text
       <h2>¿Cómo fue usar la guía?</h2><div class="three">${OPINIONES.map((o, k) => h`<button data-o="${k}" aria-pressed="${String(s.op === k)}">${crudo(cara(k))}${o}</button>`)}</div>
       <p class="muted" role="status">${s.op != null ? 'Gracias. ' : ''}Tu respuesta sirve para mejorar la guía. No es una nota para ti.</p><button data-a="otra">Hacer la tarea otra vez</button><button data-a="salir">${textoSalir === 'Inicio' ? 'Volver al inicio' : textoSalir}</button>`],
     ajustes: () => [h`<h1 tabindex="-1">Cómo quieres ver la guía</h1>
-      ${[['grande', 'Letra más grande'], ['contraste', 'Más contraste'], ['auto', 'Leer cada paso en voz alta'], ['lenta', 'Voz más lenta']].map(([k, t]) => h`<button class="check" data-p="${k}" aria-pressed="${String(pref[k])}">${pref[k] ? '✓ ' : ''}${t}</button>`)}
+      <h2 id="g-tam">Tamaño de la letra</h2><div class="g-tam" role="group" aria-labelledby="g-tam">${TAMANOS.map(([t, n], i) => h`<button data-t="${i}" aria-label="${t}, ${n}" aria-pressed="${String(pref.tam === i)}">${t}</button>`)}</div>
+      ${[['contraste', 'Más contraste'], ['quieto', 'Pausar animaciones'], ['auto', 'Leer cada paso en voz alta'], ['lenta', 'Voz más lenta'], ...AYUDAS.filter(([k]) => pref[k])].map(([k, t]) => h`<button class="check" data-p="${k}" aria-pressed="${String(pref[k])}">${pref[k] ? '✓ ' : ''}${t}</button>`)}
       <button class="go" data-a="${s && !s.fin ? 'volver' : 'cerrar'}">Listo</button>`]
   };
   const pinta = (foco = true) => {
@@ -125,7 +127,9 @@ export function montarGuia(el, guia, { adapt, salir, aviso, enfocar = true, text
     const { a, m, o, p } = b.dataset;
     if (m) return void pedir(+m);
     if (o) { s.op = +o; guardar(); return pinta(false); }
-    if (p) { cambiarPref(p); pinta(false); return el.querySelector(`[data-p=${p}]`).focus(); }
+    const t = e.target.closest('[data-t]')?.dataset.t;
+    if (t) { cambiarPref('tam', Number(t)); pinta(false); return el.querySelector(`[data-t="${t}"]`).focus(); }
+    if (p) { cambiarPref(p); pinta(false); return (el.querySelector(`[data-p=${p}]`) || el.querySelector('h1')).focus(); }
     if (a === 'empezar' || a === 'otra') { s = { id: nuevoId(), version: guia.version, ini: Date.now(), fin: null, seg: [], voz: [], atras: [], hechos: [], op: null }; i = 0; ok = false; idAviso = null; desde = Date.now(); guardar(); return ir('paso'); }
     if (a === 'seguir') { ({ s, i } = pendiente()); ok = false; desde = Date.now(); return ir('paso'); }
     if (a === 'oir') { s.voz[i] = (s.voz[i] || 0) + 1; guardar(); return leerPaso(); }

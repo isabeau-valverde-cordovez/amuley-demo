@@ -2,6 +2,7 @@ import { aplicarPref, callar, h } from './util.js';
 import { vistaInicio, vistaPrueba, vistaEntrar } from './sitio.js';
 import { vistaPersona } from './persona.js';
 import { vistaPanel } from './panel.js';
+import { pantallaAcc } from './accesibilidad.js';
 import { demo } from './api.js';
 
 const el = document.getElementById('app'), TITULO = document.title;
@@ -15,6 +16,7 @@ async function ruta() {
   const f = cerrar; cerrar = null; f?.(); callar();
   enInicio = false; document.title = TITULO;
   const [a, ...resto] = r.split('-'), b = resto.join('-');
+  pantallaAcc(['guia', 'puesto', 'persona'].includes(a) || ['carpeta', 'sobre'].includes(r) || (a === 'prueba' && b) ? 'guia' : ['panel', 'entrar', 'crear', 'invitacion'].includes(a) ? 'dentro' : 'sitio');
   let x;
   try {
     if (['guia', 'puesto', 'persona'].includes(a) && b) x = await vistaPersona(el, a, b);
