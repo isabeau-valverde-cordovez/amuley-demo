@@ -1,9 +1,9 @@
 // Entradas por código QR: una guía, un puesto o el enlace propio de una persona.
-import { LOGO, NOMBRE } from './marca.js';
-import { h, crudo, imagen, leerLocal, guardarLocal } from './util.js';
-import { menuAcc } from './accesibilidad.js';
-import { api, SinRed } from './api.js';
-import { montarGuia, conAviso, vaciar } from './guia.js';
+import { LOGO, NOMBRE } from './marca.js?v=9f139d8be0';
+import { h, crudo, imagen, leerLocal, guardarLocal } from './util.js?v=9f139d8be0';
+import { menuAcc } from './accesibilidad.js?v=9f139d8be0';
+import { api, SinRed } from './api.js?v=9f139d8be0';
+import { montarGuia, conAviso, vaciar } from './guia.js?v=9f139d8be0';
 
 const PERSONA = 'amuley-persona';
 const guias = d => d.tareas || [d];

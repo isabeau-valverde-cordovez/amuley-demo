@@ -2,7 +2,7 @@
 // servidor (con SQLite) y la demostración (con localStorage del navegador).
 // Recibe un `db` con get, list, find, put y del, y un `ctx` con {user, ahora, id}.
 
-import { NOMBRE } from './marca.js';
+import { NOMBRE } from './marca.js?v=9f139d8be0';
 
 export class ErrorAmuley extends Error {
   constructor(mensaje, codigo = 400) { super(mensaje); this.codigo = codigo; }

@@ -1,12 +1,12 @@
 // Panel de trabajo: avisos, tareas, fichas, personas, indicadores, validación y cuenta.
-import { LOGO, NOMBRE } from './marca.js';
-import { MOTIVOS, OPINIONES, RESULTADOS, TERMINOS, ROLES, PLANES } from './core.js';
-import { DIBUJOS } from './dibujos.js';
-import { menuAcc } from './accesibilidad.js';
-import { PLANTILLAS } from './plantillas.js';
-import { h, crudo, imagen, qr, enlace, copiar, anunciar, hace, cuando, fecha, hoja, diaLocal, puedeImprimir, descargar, pesos, numero } from './util.js';
-import { api, demo } from './api.js';
-import { vistaValidacion } from './validacion.js';
+import { LOGO, NOMBRE } from './marca.js?v=9f139d8be0';
+import { MOTIVOS, OPINIONES, RESULTADOS, TERMINOS, ROLES, PLANES } from './core.js?v=9f139d8be0';
+import { DIBUJOS } from './dibujos.js?v=9f139d8be0';
+import { menuAcc } from './accesibilidad.js?v=9f139d8be0';
+import { PLANTILLAS } from './plantillas.js?v=9f139d8be0';
+import { h, crudo, imagen, qr, enlace, copiar, anunciar, hace, cuando, fecha, hoja, diaLocal, puedeImprimir, descargar, pesos, numero } from './util.js?v=9f139d8be0';
+import { api, demo } from './api.js?v=9f139d8be0';
+import { vistaValidacion } from './validacion.js?v=9f139d8be0';
 
 const MENU = [['panel', 'Avisos', ['gestora', 'jefatura']], ['panel-tareas', 'Tareas', ['gestora', 'prevencion', 'jefatura']], ['panel-indicadores', 'Indicadores', ['gestora', 'jefatura']], ['panel-personas', 'Personas', ['gestora']], ['panel-validacion', 'Validación', ['gestora']], ['panel-cuenta', 'Cuenta', ['gestora', 'prevencion', 'jefatura']]];
 const ESTADO = { borrador: 'Borrador', revision: 'Espera aprobación', devuelta: 'Hay que corregir', publicada: 'Publicada' };

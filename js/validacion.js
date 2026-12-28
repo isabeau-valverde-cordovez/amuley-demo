@@ -1,10 +1,10 @@
 // Validación con usuarios: planilla, resultados y materiales del kit. Metas fijadas antes de probar.
-import { NOMBRE } from './marca.js';
-import { calcularValidacion, OPINIONES } from './core.js';
-import { PLANTILLAS, PAPEL } from './plantillas.js';
-import { h, qr, enlace, anunciar, puedeImprimir, descargar, copiar, csv, numero } from './util.js';
-import { api } from './api.js';
-import { intenta } from './panel.js';
+import { NOMBRE } from './marca.js?v=9f139d8be0';
+import { calcularValidacion, OPINIONES } from './core.js?v=9f139d8be0';
+import { PLANTILLAS, PAPEL } from './plantillas.js?v=9f139d8be0';
+import { h, qr, enlace, anunciar, puedeImprimir, descargar, copiar, csv, numero } from './util.js?v=9f139d8be0';
+import { api } from './api.js?v=9f139d8be0';
+import { intenta } from './panel.js?v=9f139d8be0';
 
 const ORDEN = [['carpeta', 'papel', 'sobre'], ['sobre', 'app', 'carpeta'], ['sobre', 'papel', 'carpeta'], ['carpeta', 'app', 'sobre'], ['carpeta', 'papel', 'sobre']];
 const orden = i => { const [a, m, b] = ORDEN[i]; return `Primero ${a} con ${m === 'papel' ? 'papel' : NOMBRE}. Después ${b} con ${m === 'papel' ? NOMBRE : 'papel'}.`; };

@@ -1,13 +1,13 @@
 // Sitio público, prueba en mesa y acceso.
-import { LOGO, NOMBRE, PRUEBAS } from './marca.js';
-import { MOTIVOS, OPINIONES, PLANES, IMPLEMENTACION } from './core.js';
-import { dibujo } from './dibujos.js';
-import { PLANTILLAS } from './plantillas.js';
-import { h, crudo, hora, pesos, numero, leerLocal, guardarLocal, copiar, anunciar } from './util.js';
-import { menuAcc } from './accesibilidad.js';
-import { api, demo } from './api.js';
-import { montarGuia } from './guia.js';
-import { intenta } from './panel.js';
+import { LOGO, NOMBRE, PRUEBAS } from './marca.js?v=9f139d8be0';
+import { MOTIVOS, OPINIONES, PLANES, IMPLEMENTACION } from './core.js?v=9f139d8be0';
+import { dibujo } from './dibujos.js?v=9f139d8be0';
+import { PLANTILLAS } from './plantillas.js?v=9f139d8be0';
+import { h, crudo, hora, pesos, numero, leerLocal, guardarLocal, copiar, anunciar } from './util.js?v=9f139d8be0';
+import { menuAcc } from './accesibilidad.js?v=9f139d8be0';
+import { api, demo } from './api.js?v=9f139d8be0';
+import { montarGuia } from './guia.js?v=9f139d8be0';
+import { intenta } from './panel.js?v=9f139d8be0';
 
 const ir = r => { location.hash = r; };
 const DONACION = 24, MINIMO = 553553;

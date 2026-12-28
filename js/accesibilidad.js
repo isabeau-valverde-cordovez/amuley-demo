@@ -1,6 +1,6 @@
-// Accesibilidad: menú del encabezado y barra inferior de las pantallas de trabajo.
+// Accesibilidad: menú del encabezado y barra inferior.
 // Las preferencias se guardan en el navegador y valen para toda la web.
-import { h, crudo, pref, cambiarPref, anunciar, decir, callar } from './util.js';
+import { h, crudo, pref, cambiarPref, anunciar, decir, callar } from './util.js?v=9f139d8be0';
 
 export const TAMANOS = [['A', 'normal'], ['A+', 'grande'], ['A++', 'muy grande']];
 // Ayudas que solo se encienden desde la barra. La guía las muestra si están activas, para poder apagarlas.
@@ -26,26 +26,27 @@ export const menuAcc = (mas = true) => h`<div class="acw"><button class="acw-b" 
 
 const raiz = document.documentElement, barra = document.createElement('section'), regla = document.createElement('div');
 barra.className = 'acb'; barra.hidden = true; barra.setAttribute('aria-label', 'Barra de accesibilidad');
-barra.innerHTML = h`<button type="button" class="acb-p" aria-expanded="false" aria-controls="acb-l">${crudo(persona)}<span>Accesibilidad</span></button>
+barra.innerHTML = h`<button type="button" class="acb-p" aria-expanded="false" aria-controls="acb-l"><svg class="acb-o" viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65C48 65 50 1 100 1s52 64 100 64"/></svg><i>${crudo(persona)}</i><span>Accesibilidad</span></button>
   <div class="acb-l" id="acb-l" hidden>${BARRA.map(([k, t, i]) => h`<button type="button" data-acb="${k}"><i>${crudo(i)}</i>${t}</button>`)}</div>`;
 regla.className = 'acb-regla'; regla.setAttribute('aria-hidden', 'true');
 document.body.append(barra, regla);
 const pestana = barra.firstElementChild, lista = barra.lastElementChild;
-let dentro = false, origen = null;
+const equis = trazo('<path d="M6 6l12 12M18 6L6 18"/>');
+let dentro = false, visible = false, origen = null;
 
 const alto = () => raiz.style.setProperty('--barra', barra.hidden ? '0px' : barra.offsetHeight + 'px');
 new ResizeObserver(alto).observe(barra);
 const abrir = (si, foco) => {
-  lista.hidden = !si; barra.hidden = !si && !dentro;
-  pestana.setAttribute('aria-expanded', String(si)); pestana.lastElementChild.textContent = si ? 'Cerrar' : 'Accesibilidad';
+  lista.hidden = !si;
+  pestana.setAttribute('aria-expanded', String(si)); pestana.lastElementChild.textContent = si ? 'Cerrar' : 'Accesibilidad'; pestana.children[1].innerHTML = si ? equis : persona;
   alto();
-  if (foco) (si ? lista.firstElementChild : barra.hidden ? origen : pestana)?.focus();
+  if (foco) { cambiarPref('barra', si); (si ? lista.firstElementChild : origen?.isConnected ? origen : pestana).focus(); origen = null; }
 };
 // main.js avisa en cada cambio de pantalla. En las guías no hay barra: taparía «Necesito ayuda».
 export const pantallaAcc = tipo => {
-  dentro = tipo === 'dentro';
-  if (tipo === 'guia') abrir(false);
-  barra.hidden = !dentro && lista.hidden; alto(); callar();
+  dentro = tipo === 'dentro'; visible = tipo !== 'guia'; barra.hidden = !visible;
+  // Parte abierta en pantallas anchas. En el teléfono parte cerrada, porque ocupa un tercio de la pantalla.
+  abrir(visible && (pref.barra ?? innerWidth > 900)); callar();
 };
 
 const pinta = () => {
