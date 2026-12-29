@@ -1,10 +1,10 @@
 // Validación con usuarios: planilla, resultados y materiales del kit. Metas fijadas antes de probar.
-import { NOMBRE } from './marca.js?v=9f139d8be0';
-import { calcularValidacion, OPINIONES } from './core.js?v=9f139d8be0';
-import { PLANTILLAS, PAPEL } from './plantillas.js?v=9f139d8be0';
-import { h, qr, enlace, anunciar, puedeImprimir, descargar, copiar, csv, numero } from './util.js?v=9f139d8be0';
-import { api } from './api.js?v=9f139d8be0';
-import { intenta } from './panel.js?v=9f139d8be0';
+import { NOMBRE } from './marca.js?v=d4567bd9e4';
+import { calcularValidacion, OPINIONES } from './core.js?v=d4567bd9e4';
+import { PLANTILLAS, PAPEL } from './plantillas.js?v=d4567bd9e4';
+import { h, qr, enlace, anunciar, puedeImprimir, descargar, copiar, csv, numero } from './util.js?v=d4567bd9e4';
+import { api } from './api.js?v=d4567bd9e4';
+import { intenta } from './panel.js?v=d4567bd9e4';
 
 const ORDEN = [['carpeta', 'papel', 'sobre'], ['sobre', 'app', 'carpeta'], ['sobre', 'papel', 'carpeta'], ['carpeta', 'app', 'sobre'], ['carpeta', 'papel', 'sobre']];
 const orden = i => { const [a, m, b] = ORDEN[i]; return `Primero ${a} con ${m === 'papel' ? 'papel' : NOMBRE}. Después ${b} con ${m === 'papel' ? NOMBRE : 'papel'}.`; };
@@ -67,7 +67,7 @@ export async function vistaValidacion(m) {
       ...d.personas.map((p, n) => [`P${n + 1}`, orden(n), ...p.papel, ...p.app, p.segPapel, p.segApp, p.explica, p.ayuda, p.opPapel, p.opApp, p.frase, p.traba]), [],
       ['Código', 'Cargo', '¿Explicó?', '¿Compromiso?', 'Cuál', 'Lo más útil', 'Lo que falta', 'Precio', 'Frase'], ...d.clientes.map((c, n) => [`C${n + 1}`, c.cargo, c.explica, c.compromiso, c.cual, c.util, c.falta, c.precio, c.frase]), [],
       ['Indicador', 'Meta', 'Resultado', '¿Se cumple?'], ...r.filas.map(f => [f.nombre, f.meta, valor(f), cumple(f)])]);
-    puedeImprimir ? descargar('validacion-amuley.csv', t, 'text/csv') : copiar(t.slice(1), b);
+    puedeImprimir ? descargar(`validacion-${NOMBRE.toLowerCase()}.csv`, t, 'text/csv') : copiar(t.slice(1), b);
   };
   return () => { m.oninput = null; removeEventListener('beforeunload', cuida); };
 }

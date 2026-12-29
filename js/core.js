@@ -1,8 +1,8 @@
-// Reglas de Amuley. Este archivo no usa red ni disco: lo ejecutan igual el
+// Reglas de la aplicación. Este archivo no usa red ni disco: lo ejecutan igual el
 // servidor (con SQLite) y la demostración (con localStorage del navegador).
 // Recibe un `db` con get, list, find, put y del, y un `ctx` con {user, ahora, id}.
 
-import { NOMBRE } from './marca.js?v=9f139d8be0';
+import { NOMBRE } from './marca.js?v=d4567bd9e4';
 
 export class ErrorAmuley extends Error {
   constructor(mensaje, codigo = 400) { super(mensaje); this.codigo = codigo; }

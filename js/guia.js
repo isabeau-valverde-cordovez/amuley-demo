@@ -1,11 +1,11 @@
 // La guía que usa la persona trabajadora. Es la pantalla del prototipo de prueba en mesa,
 // con aviso real, reanudación y uso sin conexión.
-import { LOGO, NOMBRE } from './marca.js?v=9f139d8be0';
-import { MOTIVOS, OPINIONES, nuevoId } from './core.js?v=9f139d8be0';
-import { TAMANOS, AYUDAS } from './accesibilidad.js?v=9f139d8be0';
-import { cara } from './dibujos.js?v=9f139d8be0';
-import { h, crudo, imagen, decir, callar, pref, cambiarPref, guardarLocal, leerLocal } from './util.js?v=9f139d8be0';
-import { api, SinRed } from './api.js?v=9f139d8be0';
+import { LOGO, NOMBRE } from './marca.js?v=d4567bd9e4';
+import { MOTIVOS, OPINIONES, nuevoId } from './core.js?v=d4567bd9e4';
+import { TAMANOS, AYUDAS } from './accesibilidad.js?v=d4567bd9e4';
+import { cara } from './dibujos.js?v=d4567bd9e4';
+import { h, crudo, imagen, decir, callar, pref, cambiarPref, guardarLocal, leerLocal } from './util.js?v=d4567bd9e4';
+import { api, SinRed } from './api.js?v=d4567bd9e4';
 
 // ---------- cola: nada se pierde si se corta la señal ----------
 const COLA = 'amuley-cola';

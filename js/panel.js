@@ -1,12 +1,12 @@
 // Panel de trabajo: avisos, tareas, fichas, personas, indicadores, validación y cuenta.
-import { LOGO, NOMBRE } from './marca.js?v=9f139d8be0';
-import { MOTIVOS, OPINIONES, RESULTADOS, TERMINOS, ROLES, PLANES } from './core.js?v=9f139d8be0';
-import { DIBUJOS } from './dibujos.js?v=9f139d8be0';
-import { menuAcc } from './accesibilidad.js?v=9f139d8be0';
-import { PLANTILLAS } from './plantillas.js?v=9f139d8be0';
-import { h, crudo, imagen, qr, enlace, copiar, anunciar, hace, cuando, fecha, hoja, diaLocal, puedeImprimir, descargar, pesos, numero } from './util.js?v=9f139d8be0';
-import { api, demo } from './api.js?v=9f139d8be0';
-import { vistaValidacion } from './validacion.js?v=9f139d8be0';
+import { LOGO, NOMBRE } from './marca.js?v=d4567bd9e4';
+import { MOTIVOS, OPINIONES, RESULTADOS, TERMINOS, ROLES, PLANES } from './core.js?v=d4567bd9e4';
+import { DIBUJOS } from './dibujos.js?v=d4567bd9e4';
+import { menuAcc } from './accesibilidad.js?v=d4567bd9e4';
+import { PLANTILLAS } from './plantillas.js?v=d4567bd9e4';
+import { h, crudo, imagen, qr, enlace, copiar, anunciar, hace, cuando, fecha, hoja, diaLocal, puedeImprimir, descargar, pesos, numero } from './util.js?v=d4567bd9e4';
+import { api, demo } from './api.js?v=d4567bd9e4';
+import { vistaValidacion } from './validacion.js?v=d4567bd9e4';
 
 const MENU = [['panel', 'Avisos', ['gestora', 'jefatura']], ['panel-tareas', 'Tareas', ['gestora', 'prevencion', 'jefatura']], ['panel-indicadores', 'Indicadores', ['gestora', 'jefatura']], ['panel-personas', 'Personas', ['gestora']], ['panel-validacion', 'Validación', ['gestora']], ['panel-cuenta', 'Cuenta', ['gestora', 'prevencion', 'jefatura']]];
 const ESTADO = { borrador: 'Borrador', revision: 'Espera aprobación', devuelta: 'Hay que corregir', publicada: 'Publicada' };
@@ -308,7 +308,7 @@ async function cuenta(m, _, redibujar) {
   todos('[data-sp]', b => { b.onclick = () => intenta(async () => { await api('plan.solicitar', { plan: b.dataset.sp }); yo = await api('yo'); await redibujar(); }, b); });
   const inv = q('#inv'); if (inv) inv.onsubmit = ev => { ev.preventDefault(); intenta(async () => { await api('equipo.invitar', campos(inv)); anunciar('Invitación creada. Copia el enlace.'); await redibujar(); }, inv.querySelector('button')); };
   const cl = q('#cl'); if (cl) cl.onsubmit = ev => { ev.preventDefault(); intenta(async () => { await api('clave.cambiar', campos(cl)); cl.reset(); anunciar('Contraseña cambiada.'); }, cl.querySelector('button')); };
-  const ex = q('#exp'); if (ex) ex.onclick = () => intenta(async () => { const t = JSON.stringify(await api('org.exportar'), null, 2); puedeImprimir ? descargar('amuley-datos.json', t, 'application/json') : await copiar(t, ex); });
+  const ex = q('#exp'); if (ex) ex.onclick = () => intenta(async () => { const t = JSON.stringify(await api('org.exportar'), null, 2); puedeImprimir ? descargar(`${NOMBRE.toLowerCase()}-datos.json`, t, 'application/json') : await copiar(t, ex); });
   const re = q('#rei'); if (re) seguro(re, 'Se pierden tus cambios. Toca otra vez', async () => { demo.reiniciar(false); pendientes = null; ir('panel'); });
   const va = q('#vac'); if (va) seguro(va, 'Se pierden tus cambios. Toca otra vez', async () => { demo.reiniciar(true); pendientes = null; ir('panel'); });
 }

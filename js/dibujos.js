@@ -1,4 +1,4 @@
-// Dibujos propios de Amuley. Las diez primeras láminas vienen del prototipo de prueba en mesa.
+// Dibujos propios. Las diez primeras láminas vienen del prototipo de prueba en mesa.
 const N = '#1b2559';
 const hoja = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="74" height="96" rx="3" fill="#fff" stroke="${N}" stroke-width="3"/><path d="M12 22h50M12 38h50M12 54h50M12 70h32" stroke="#9aa6d6" stroke-width="4"/></g>`;
 const carpeta = `<path d="M84 60h62l12 14h98a8 8 0 0 1 8 8v90a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8V68a8 8 0 0 1 8-8z" fill="#c98a1c" stroke="${N}" stroke-width="4"/>`;
